@@ -1,0 +1,56 @@
+# Compiler and flags
+ASM = nasm
+ASMFLAGS = -f elf32
+LINKER = ld
+LDFLAGS = -m elf_i386
+CC = gcc
+CFLAGS = -m32
+
+# Targets
+all: 220101101_Set_A7 220101101_Set_A10 220101101_Set_B1 220101101_Set_B10
+
+# Build 220101101_Set_A7
+220101101_Set_A7: 220101101_Set_A7.o
+	$(LINKER) $(LDFLAGS) -o 220101101_Set_A7 220101101_Set_A7.o
+
+220101101_Set_A7.o: 220101101_Set_A7.asm
+	$(ASM) $(ASMFLAGS) 220101101_Set_A7.asm -o 220101101_Set_A7.o
+
+# Build 220101101_Set_A10
+220101101_Set_A10: 220101101_Set_A10.o
+	$(LINKER) $(LDFLAGS) -o 220101101_Set_A10 220101101_Set_A10.o
+
+220101101_Set_A10.o: 220101101_Set_A10.asm
+	$(ASM) $(ASMFLAGS) 220101101_Set_A10.asm -o 220101101_Set_A10.o
+
+# Build 220101101_Set_B1 (using gcc for linking with -lm)
+220101101_Set_B1: 220101101_Set_B1.o
+	$(CC) $(CFLAGS) -o 220101101_Set_B1 220101101_Set_B1.o -lm
+
+220101101_Set_B1.o: 220101101_Set_B1.asm
+	$(ASM) $(ASMFLAGS) 220101101_Set_B1.asm -o 220101101_Set_B1.o
+
+# Build 220101101_Set_B10 (using gcc for linking with -lm)
+220101101_Set_B10: 220101101_Set_B10.o
+	$(CC) $(CFLAGS) -o 220101101_Set_B10 220101101_Set_B10.o -lm
+
+220101101_Set_B10.o: 220101101_Set_B10.asm
+	$(ASM) $(ASMFLAGS) 220101101_Set_B10.asm -o 220101101_Set_B10.o
+
+# Clean
+clean:
+	rm -f *.o 220101101_Set_A7 220101101_Set_A10 220101101_Set_B1 220101101_Set_B10
+
+# Run commands
+run_set_a_7:
+	./220101101_Set_A7
+
+run_set_a_10:
+	./220101101_Set_A10
+
+run_set_b_1:
+	./220101101_Set_B1
+
+run_set_b_10:
+	./220101101_Set_B10
+

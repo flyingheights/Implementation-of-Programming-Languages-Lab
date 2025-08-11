@@ -1,0 +1,64 @@
+Question 6: Round Robin Scheduling Simulation: Execution Instructions and Overview
+
+This document provides instructions for running a program that simulates round-robin scheduling. The program requires inputs such as the time step (time quantum) and the number of processes, followed by the execution times of individual tasks. It outputs the sequence in which tasks are executed at each time step.
+
+Steps to Run the Program
+
+1. Download the file named `6.asm` and save it to the desired directory.
+2. Open a terminal and navigate to the directory where `6.asm` is located.
+3. Execute the following commands in sequence:
+
+   nasm -f elf64 6.asm -o 6.o
+   gcc -no-pie 6.o -o 6
+   ./6
+
+Input Format
+
+When prompted by the program, provide the required inputs in the following order:
+1. Time Step: An integer value representing the time quantum for the round-robin scheduling.
+2. Number of Processes: A non-zero integer value representing the total number of tasks to be executed.
+3. Execution Time for Each Process: Enter the execution time (in integer units) for each task sequentially. For example, for 5 processes, you will be prompted to enter execution times for Process 1 through Process 5.
+
+**Note:** All inputs must be integers. Time Step must be a non-negative integer, entering zero will cause the program to throw an error stating that it cannot be 0.
+
+Output Description
+The program simulates the round-robin scheduling algorithm and prints the order in which tasks are executed at each time step. For this simulation:
+- Tasks are named sequentially as Task 1, Task 2, and so on.
+- All tasks start execution at time `t = 0`.
+
+Example
+
+Input:
+
+Enter value of time step: 3
+Number of processes: 5
+Enter amount of time required to complete process 1: 8
+Enter amount of time required to complete process 2: 4
+Enter amount of time required to complete process 3: 2
+Enter amount of time required to complete process 4: 5
+Enter amount of time required to complete process 5: 9
+
+
+Output:
+
+Order of processes: p1 p2 p3 p4 p5 p1 p2 p4 p5 p1 p5
+
+
+Explanation of the Output
+
+- Each task is executed in cycles, with each cycle corresponding to the time step (3 units in the above example).
+- If a task requires less time than the time step, it finishes its execution within that cycle.
+- The output lists the sequence of task execution:
+  - `p1` is executed during the first 3 units of time.
+  - `p2` is executed during the next 3 units of time, and so on.
+  
+Note: In some cases, the output may contain adjacent same tasks, this means that that task has been executed for consequent timesteps because no other process is in the queue. For example:
+
+Enter value of timestep: 3
+Number of processes: 2
+Enter amount of time required to complete process 1 : 2
+Enter amount of time required to complete process 2 : 7
+Order of processes: p1 p2 p2 p2
+
+
+

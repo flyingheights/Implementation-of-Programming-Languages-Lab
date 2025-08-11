@@ -1,0 +1,24 @@
+TASK 13A:
+
+Download the file 13a.asm into relevant directory
+
+Run the following commands in terminal:
+
+nasm -f elf32 13a.asm -o 13a.o
+ld -m elf_i386 -o 13a 13a.o -lc --dynamic-linker=/lib/ld-linux.so.2
+./13a
+
+Enter two positive integers on the terminal, to obtain the GCD.
+
+TASK 3B:
+
+Download the file 3b.asm and file.txt into relevant directory.
+In the file named file.txt, enter whatever content needed to be tested for printable/non-printable characters. It is important that this file's name should be file.txt only.
+
+Run the following commands in terminal:
+
+nasm -f elf64 3b.asm -o 3b.o
+ld 3b.o -o 3b
+./3b
+
+NOTE: Here I have considered only small letters (a-z), capital letters(A-Z) and numbers (0-9) as printable, and ALL OTHER characters as non-printable, including whitespace and newline.
